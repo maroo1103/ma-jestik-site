@@ -2,7 +2,11 @@ name: Vérification isolée Fortnite Infinite (sans publication)
 on:
   push:
     branches: [fortnite-infinite-20261213]
-    paths: ['.github/workflows/test-infinite-branch.yml']
+    paths:
+      - '.github/workflows/test-infinite-branch.yml'
+      - 'dist/wheel-library.mjs'
+      - 'dist/app.js'
+      - 'scripts/test-fortnite-infinite.mjs'
 permissions:
   contents: read
 jobs:
