@@ -1,0 +1,21 @@
+name: Validation complète de la migration Fortnite Infinite (sans déploiement)
+on:
+  push:
+    branches: [fortnite-infinite-regressions-20261213]
+    paths: ['.github/workflows/test-infinite-regressions.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntaxe et 14 lieux + sauvegardes personnelles
+        run: |
+          node --check dist/app.js
+          node --check dist/wheel-library.mjs
+          node --check dist/map.js
+          node scripts/test-fortnite-infinite.mjs
+      - name: Vérifier les tests de l'ancienne roue et tous les modèles Warzone
+        run: node --test backend/cloudflare/tests/wheel-multijeux.test.mjs
