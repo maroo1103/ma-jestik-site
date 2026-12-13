@@ -20,8 +20,9 @@ export const FALLBACK_IMAGE = '/icons/mj-source.webp';
 const KEY = 'ma-jestik-wheel-library-v2';
 const imagePath = value => {
   const name=String(value||'');
-  return (/^assets\/(?:0[1-9]|1[0-2])\.webp$/.test(name)
-      || /^assets\/warzone\/(?:hajin|zodiac|rebirth|verdansk)\/poi-(?:0[1-9]|1[0-9]|2[01])\.webp$/.test(name))
+  return (/^assets\\/(?:0[1-9]|1[0-2])\\.webp$/.test(name)
+      || /^assets\\/fortnite-infinite\\/poi-(?:0[1-9]|1[0-4])\\.webp$/.test(name)
+      || /^assets\\/warzone\\/(?:hajin|zodiac|rebirth|verdansk)\\/poi-(?:0[1-9]|1[0-9]|2[01])\\.webp$/.test(name))
     ?name:FALLBACK_IMAGE;
 };
 const safeName = value => String(value || '').trim().replace(/\s+/g, ' ').slice(0, 70);
@@ -53,10 +54,10 @@ function validateWheel(raw) {
 }
 export function loadWheelLibrary(baseChoices, legacy = {}, readiness = {}) {
   const OFFICIAL_WARZONE_MODELS=availablePresets(readiness);
-  const fallback = { id: 'fortnite', name: 'Fortnite · One Piece · Modèle', choices: baseChoices.map(x => ({
+  // Le modèle officiel change de saison, mais garde son identifiant `fortnite`.
+  const fallback = { id: 'fortnite', name: 'Fortnite · Infinité · Saison 1', choices: baseChoices.map(x => ({
     id: x.id, name: x.name, originalImage: x.originalImage
-  })), selected: Array.isArray(legacy.selected) && legacy.selected.length ?
-    legacy.selected : baseChoices.map(x => x.id), history: legacy.history || [], duration: legacy.duration || '8' };
+  })), selected: baseChoices.map(x => x.id), history: [], duration: legacy.duration || '8' };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && Array.isArray(raw.wheels)) {
@@ -66,8 +67,30 @@ export function loadWheelLibrary(baseChoices, legacy = {}, readiness = {}) {
         found.add(w.id); return true;
       });
       if (wheels.length) {
-        // Migration strictement additive : conserver les roues déjà créées,
-        // l'historique, les images personnelles, la sélection et les préférences.
+        // Remplacer uniquement le modèle Fortnite One Piece historique. Les
+        // copies personnelles et leurs images sont indépendantes : ne pas les effacer.
+        const newOfficial=validateWheel(fallback);
+        const existingFortnite=wheels.find(w=>w.id==='fortnite');
+        if(existingFortnite){
+          const alreadyCurrent=existingFortnite.choices.length===newOfficial.choices.length
+            &&existingFortnite.choices.every((choice,i)=>
+              choice.id===newOfficial.choices[i].id
+              &&choice.name===newOfficial.choices[i].name
+              &&choice.originalImage===newOfficial.choices[i].originalImage);
+          const validIds=new Set(newOfficial.choices.map(c=>c.id));
+          const selected=alreadyCurrent
+            ? existingFortnite.selected.filter(id=>validIds.has(id))
+            : newOfficial.selected;
+          const history=alreadyCurrent
+            ? existingFortnite.history.filter(id=>validIds.has(id))
+            : [];
+          Object.assign(existingFortnite,newOfficial,{
+            selected:selected.length?selected:newOfficial.selected,
+            history,
+            duration:existingFortnite.duration
+          });
+        }else wheels.unshift(newOfficial);
+        // Migration additive inchangée pour les modèles Warzone.
         const dismissedPresets=Array.isArray(raw.dismissedPresets)
           ?raw.dismissedPresets.filter(id=>[...STANDARD_WARZONE_MODELS,...WAITING_WARZONE_MODELS].some(p=>p.id===id)):[];
         for(const official of OFFICIAL_WARZONE_MODELS){
@@ -102,7 +125,7 @@ export function saveWheelLibrary(library) {
   } catch { return false; }
 }
 export function imageKey(wheelId, choiceId) {
-  // Préserve exactement les anciennes images locales de la roue Fortnite One Piece.
+  // Les anciennes images One Piece restent dans l'ancien stockage local,\n  // mais les nouvelles entrées inf01-inf14 ne les utilisent jamais.
   return wheelId === 'fortnite' && /^(0[1-9]|1[0-2])$/.test(choiceId)
     ? choiceId : wheelId + ':' + choiceId;
 }
