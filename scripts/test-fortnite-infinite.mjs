@@ -1,0 +1,41 @@
+// Vérification sans navigateur ni données réelles : remplace One Piece et préserve les roues des visiteurs.
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {loadWheelLibrary,isOfficialWheel,imageKey,MAX_WHEELS} from '../dist/wheel-library.mjs';
+
+const manifest=JSON.parse(readFileSync('dist/assets/fortnite-infinite/manifest.json','utf8'));
+assert.equal(manifest.map,'Barrier Bay');
+assert.equal(manifest.choices.length,14);
+const base=manifest.choices.map(x=>({id:x.id,name:x.name,originalImage:x.image}));
+for (const name of ['map-preview.webp','map-full.webp',...Array.from({length:14},(_,i)=>'poi-'+String(i+1).padStart(2,'0')+'.webp')]) {
+  assert.ok(existsSync('dist/assets/fortnite-infinite/'+name),'image manquante : '+name);
+}
+assert.ok(isOfficialWheel('fortnite'));
+const old={active:'fortnite',wheels:[
+  {id:'fortnite',name:'Fortnite · One Piece · Modèle',choices:[
+    {id:'01',name:'Ancien lieu One Piece',originalImage:'assets/01.webp'}],
+   selected:['01'],history:['01'],duration:'12'},
+  {id:'user-copy',name:'Ma roue perso',choices:[
+    {id:'custom01',name:'Lieu choisi',originalImage:'assets/01.webp'}],
+   selected:['custom01'],history:[],duration:'8'}
+]};
+const store={'ma-jestik-wheel-library-v2':JSON.stringify(old)};
+globalThis.localStorage={getItem:key=>store[key]||null,setItem:(key,value)=>{store[key]=value;}};
+const migrated=loadWheelLibrary(base,{selected:['01'],history:['01'],duration:'12'}, {});
+const fortnite=migrated.wheels.find(w=>w.id==='fortnite');
+assert.equal(fortnite.name,'Fortnite · Infinité · Saison 1');
+assert.deepEqual(fortnite.choices.map(c=>c.name),manifest.choices.map(c=>c.name));
+assert.deepEqual(fortnite.choices.map(c=>c.originalImage),manifest.choices.map(c=>c.image));
+assert.equal(fortnite.selected.length,14);
+assert.deepEqual(fortnite.history,[]);
+assert.equal(fortnite.duration,'12');
+assert.equal(migrated.active,'fortnite');
+assert.deepEqual(migrated.wheels.find(w=>w.id==='user-copy'),old.wheels[1]);
+assert.equal(imageKey('fortnite','inf01'),'fortnite:inf01');
+assert.equal(imageKey('fortnite','01'),'01');
+localStorage.setItem('ma-jestik-wheel-library-v2',JSON.stringify(migrated));
+const twice=loadWheelLibrary(base,{},{});
+assert.equal(twice.wheels.find(w=>w.id==='fortnite').choices.length,14);
+assert.equal(twice.wheels.find(w=>w.id==='user-copy').choices.length,1);
+assert.ok(twice.wheels.length<=MAX_WHEELS);
+console.log('Fortnite Infinite : 14 noms, 16 visuels, modèle protégé, migration et copies préservées.');
