@@ -1,3 +1,13 @@
+## 13 décembre 2026 — Fortnite Infinite, Saison 1 (Barrier Bay)
+
+- Remplacement du modèle officiel Fortnite One Piece par **Fortnite · Infinité · Saison 1** sur `/roue.html`, avec 14 lieux nommés en français tels que relevés dans Fortnite-API.
+- Identifiant du modèle conservé : `fortnite` ; verrouillage des noms, choix, images, suppression par `isOfficialWheel`. On peut sélectionner les lieux pour un tirage ou dupliquer le modèle afin de le modifier.
+- Migration de l'ancienne bibliothèque `ma-jestik-wheel-library-v2` : les 12 lieux historiques du modèle officiel et leurs derniers résultats sont remplacés, mais **les copies de visiteurs, leurs images, leurs historiques et leurs préférences restent intacts**. Nouveaux IDs `inf01` à `inf14`, distincts de `01` à `12`.
+- Cartes originales téléchargées via Fortnite-API et 14 aperçus cartographiques découpés de la nouvelle minimap : `dist/assets/fortnite-infinite/` ; aucun visuel inventé. Instantané figé de la saison et sans dépendance d'une API en direct à chaque visite.
+- Les anciens fichiers One Piece non référencés ne sont pas supprimés physiquement, afin de préserver les copies sauvegardées par les visiteurs.
+- Mise à jour des références textuelles, de la grande carte nommée, des aperçus, du module de rendu et des tests de migration. Autres roues, Warzone, contenu QG, D1 et Workers inchangés.
+- Contrôles : `node scripts/test-fortnite-infinite.mjs`, compilation JavaScript et déploiement OVH à contrôler après fusion.
+
 ## Affichage des drapeaux par pays (13 novembre 2026)
 - Certains navigateurs Windows affichaient « France FR » plutôt que le drapeau emoji. Correctif : drapeaux SVG locaux fidèles aux 17 pays proposés, et globe pour « Autre pays », dans `dist/qg/media/flags/`. Source des 17 graphismes : lipis/flag-icons (licence MIT incluse dans le dossier).
 - Profil : affiche un drapeau graphique et le nom du pays. Formulaire : choix natif en français + aperçu graphique du drapeau choisi ; aucun emoji dépendant de Windows. Aucun changement de D1, Worker, données, visibilité, coût ou service externe. Version cache `20261113-profil-flags1`.
