@@ -38,4 +38,21 @@ const twice=loadWheelLibrary(base,{},{});
 assert.equal(twice.wheels.find(w=>w.id==='fortnite').choices.length,14);
 assert.equal(twice.wheels.find(w=>w.id==='user-copy').choices.length,1);
 assert.ok(twice.wheels.length<=MAX_WHEELS);
+
+// Ancien visiteur ayant renommé la roue Fortnite avant son verrouillage :
+// conserver ses choix et les clés d'images IndexedDB dans une roue personnelle.
+store['ma-jestik-wheel-library-v2']=JSON.stringify({active:'fortnite',wheels:[
+  {id:'fortnite',name:'Roue Fortnite personnelle',choices:[
+    {id:'02',name:'Lieu choisi jadis',originalImage:'assets/02.webp'}],
+   selected:['02'],history:['02'],duration:'12'}
+]});
+const personalMigrated=loadWheelLibrary(base,{},{});
+const oldPersonal=personalMigrated.wheels.find(w=>w.id==='wlegacyfortnite');
+assert.ok(oldPersonal,'la roue personnelle historique est conservée');
+assert.equal(oldPersonal.name,'Roue Fortnite personnelle');
+assert.deepEqual(oldPersonal.selected,['02']);
+assert.deepEqual(oldPersonal.history,['02']);
+assert.equal(imageKey(oldPersonal.id,'02'),'02');
+assert.equal(personalMigrated.wheels.find(w=>w.id==='fortnite').choices.length,14);
+
 console.log('Fortnite Infinite : 14 noms, 16 visuels, modèle protégé, migration et copies préservées.');
