@@ -1,0 +1,33 @@
+name: Diagnostic temporaire carte Fortnite Infinite (sans publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe-fortnite-infinite.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lire les cartes officielles via Fortnite-API sans publication
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          for lang in ('fr','en'):
+            try:
+              with urllib.request.urlopen(urllib.request.Request(
+                f'https://fortnite-api.com/v1/map?language={lang}',
+                headers={'User-Agent':'Ma-JesTik-Fortnite-Map-Preview/1.0'}
+              ),timeout=25) as r:
+                body=json.load(r)
+              data=body.get('data') or {}
+              print(f'MAP {lang}: status={body.get("status")} fields={list(data)}')
+              print(f'IMAGES {lang}: {data.get("images")}')
+              pois=data.get('pois') or []
+              print(f'POIS {lang}: {len(pois)}')
+              for item in pois:
+                print(json.dumps({'id':item.get('id'),'name':item.get('name'),'location':item.get('location')},ensure_ascii=False))
+            except Exception as e:
+              print(f'ERROR {lang}: {type(e).__name__}: {e}')
+          PY
