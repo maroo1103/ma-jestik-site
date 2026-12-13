@@ -1,6 +1,6 @@
 import { TAU, normalise, indexAtPointer, targetAngle, randomIndex } from './engine.mjs';
 import { readImages, saveImage, deleteImage, prepareImage } from './image-storage.mjs';
-import { MAX_CHOICES, MAX_WHEELS, FALLBACK_IMAGE, makeId, makeChoice, loadWheelLibrary, saveWheelLibrary, wheelToPois, imageKey, cleanNames, parseWheelImport, isOfficialWheel } from './wheel-library.mjs?v=20261111-warzone-prep1';
+import { MAX_CHOICES, MAX_WHEELS, FALLBACK_IMAGE, makeId, makeChoice, loadWheelLibrary, saveWheelLibrary, wheelToPois, imageKey, cleanNames, parseWheelImport, isOfficialWheel } from './wheel-library.mjs?v=20261213-fortnite-infinite1';
 const WARZONE_PREFIX='assets/warzone/';
 let warzoneAssetsReady=false;
 const warzoneAssetGames={hajin:false,zodiac:false,rebirth:false,verdansk:false};
@@ -9,20 +9,23 @@ window.warzoneAssetGames=warzoneAssetGames;
 const warzoneGameId=wheelId=>String(wheelId).startsWith('warzone-')
   ?String(wheelId).slice('warzone-'.length):null;
 const warzoneModelHasAssets=id=>warzoneAssetGames[warzoneGameId(id)]===true;
+// Nouvelle roue officielle : Fortnite Infinite, Saison 1, Barrier Bay (14 lieux FR).
 let POIS = [
-  ['01', 'Littoral de la liberté', ['Littoral de', 'la liberté']],
-  ['02', 'Le coffre', ['Le coffre']],
-  ['03', 'Bivouac des boucaniers', ['Bivouac des', 'boucaniers']],
-  ['04', "Fort de Fortune's", ['Fort de', "Fortune's"]],
-  ['05', 'Lueur des lanternes', ['Lueur des', 'lanternes']],
-  ['06', 'Arlong Park', ['Arlong Park']],
-  ['07', 'Mont maudit', ['Mont maudit']],
-  ['08', 'Le $.$. Rocky', ['Le $.$. Rocky']],
-  ['09', 'Village de Fuschia', ['Village de', 'Fuschia']],
-  ['10', 'Loguetown', ['Loguetown']],
-  ['11', 'Port prolifique', ['Port prolifique']],
-  ['12', 'Havre des veinards', ['Havre des', 'veinards']]
-].map(([id, name, lines]) => ({ id, name, lines, image: `assets/${id}.webp`, originalImage: `assets/${id}.webp` }));
+  ["inf01", "Vallée enneigée", "assets/fortnite-infinite/poi-01.webp"],
+  ["inf02", "Spa somptueux", "assets/fortnite-infinite/poi-02.webp"],
+  ["inf03", "La bonbonne à bleuvage", "assets/fortnite-infinite/poi-03.webp"],
+  ["inf04", "Escale du squale", "assets/fortnite-infinite/poi-04.webp"],
+  ["inf05", "Rivage du bleuvage", "assets/fortnite-infinite/poi-05.webp"],
+  ["inf06", "Tanière bananière", "assets/fortnite-infinite/poi-06.webp"],
+  ["inf07", "Récif radieux", "assets/fortnite-infinite/poi-07.webp"],
+  ["inf08", "Cité du mur", "assets/fortnite-infinite/poi-08.webp"],
+  ["inf09", "Musée des réminiscences", "assets/fortnite-infinite/poi-09.webp"],
+  ["inf10", "Ranch jalapeño", "assets/fortnite-infinite/poi-10.webp"],
+  ["inf11", "Ville victorieuse", "assets/fortnite-infinite/poi-11.webp"],
+  ["inf12", "Burdies", "assets/fortnite-infinite/poi-12.webp"],
+  ["inf13", "Contrée esseulée", "assets/fortnite-infinite/poi-13.webp"],
+  ["inf14", "Chalet aux bleuets", "assets/fortnite-infinite/poi-14.webp"]
+].map(([id,name,originalImage])=>({id,name,lines:[name],image:originalImage,originalImage}));
 const FORTNITE_ORIGINAL = POIS.map(p => ({...p, lines:[...p.lines]}));
 const $ = id => document.getElementById(id);
 const STORAGE = 'ma-jestik-wheel-v1';
@@ -79,8 +82,8 @@ function drawWheel() {
   const items = active(), count = items.length, step = TAU / count;
   $('rotor').replaceChildren(); $('wheelDefs').replaceChildren(); $('rim').replaceChildren();
   const shades = ['#233e48', '#19313d', '#324740', '#213a44'];
-  // Les 12 lieux Fortnite conservent exactement leur disposition d'origine.
-  const compact=currentWheelId!=='fortnite'&&(count>=10||items.some(p=>p.name.length>15));
+  // Les 14 noms français doivent rester lisibles, y compris les noms longs.
+  const compact=count>=10||items.some(p=>p.name.length>15);
   const isVerdanskWheel=currentWheelId==='warzone-verdansk';
   for (let i = 0; i < count; i++) {
     const start = -Math.PI/2 + i*step, end = start + step, mid = start+step/2;
@@ -172,7 +175,7 @@ function stopDestinationSound() {
   destinationSource = null;
 }
 async function getDestinationSound(id) {
-  // Les jingles locaux n'existent que pour les 12 destinations historiques Fortnite.
+  // Anciens jingles One Piece : les IDs 01-12 ne correspondent jamais aux IDs inf01-inf14.
   if (!audio || currentWheelId!=='fortnite' || !/^(0[1-9]|1[0-2])$/.test(id) || !FORTNITE_ORIGINAL.some(p=>p.id===id&&POIS.some(x=>x.id===id&&x.name===p.name))) return null;
   if (!destinationBuffers.has(id)) {
     const pending = fetch(`audio/${id}.mp3`)
@@ -281,7 +284,7 @@ function showWheelDialog(dialog){
 window.showWheelDialog=showWheelDialog;
 $('sourcesButton').addEventListener('click',()=>showWheelDialog($('sourcesDialog')));$('closeDialog').addEventListener('click',()=>$('sourcesDialog').close());$('sourcesDialog').addEventListener('click',e=>{if(e.target===$('sourcesDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 renderCards();drawWheel();renderHistory();
-setImage(POIS.find(p=>p.id==='06'));
+setImage(POIS[0]);
 void initialiseLibrary();
 
 async function initialiseImages() {
