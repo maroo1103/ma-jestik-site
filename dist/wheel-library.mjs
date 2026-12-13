@@ -71,7 +71,20 @@ export function loadWheelLibrary(baseChoices, legacy = {}, readiness = {}) {
         // copies personnelles et leurs images sont indépendantes : ne pas les effacer.
         const newOfficial=validateWheel(fallback);
         const existingFortnite=wheels.find(w=>w.id==='fortnite');
-        if(existingFortnite){
+        // Certaines très anciennes versions autorisaient l'édition de la roue
+        // Fortnite en place. Ne jamais écraser ces choix privés : les déplacer
+        // dans une copie modifiable avec leurs identifiants historiques.
+        if(existingFortnite
+           && existingFortnite.name!=='Fortnite · One Piece · Modèle'
+           && existingFortnite.name!=='Fortnite · Infinité · Saison 1'){
+          let suffix=1;
+          let personalId='wlegacyfortnite';
+          while(wheels.some(w=>w.id===personalId)){
+            suffix+=1;personalId='wlegacyfortnite'+suffix;
+          }
+          existingFortnite.id=personalId;
+          wheels.unshift(newOfficial);
+        }else if(existingFortnite){
           const alreadyCurrent=existingFortnite.choices.length===newOfficial.choices.length
             &&existingFortnite.choices.every((choice,i)=>
               choice.id===newOfficial.choices[i].id
@@ -125,8 +138,9 @@ export function saveWheelLibrary(library) {
   } catch { return false; }
 }
 export function imageKey(wheelId, choiceId) {
-  // Les anciennes images One Piece restent dans l'ancien stockage local,\n  // mais les nouvelles entrées inf01-inf14 ne les utilisent jamais.
-  return wheelId === 'fortnite' && /^(0[1-9]|1[0-2])$/.test(choiceId)
+  // Préserver les anciennes images des copies personnelles venues de Fortnite.
+  // Les nouvelles entrées inf01-inf14 ne réutilisent jamais ces clés.
+  return (wheelId === 'fortnite' || /^wlegacyfortnite\d*$/.test(wheelId)) && /^(0[1-9]|1[0-2])$/.test(choiceId)
     ? choiceId : wheelId + ':' + choiceId;
 }
 export function wheelToPois(wheel) {
