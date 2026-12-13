@@ -16,11 +16,13 @@ globalThis.localStorage={
   setItem:(key,value)=>store.set(key,String(value)),
   removeItem:key=>store.delete(key)
 };
-const baseline=Array.from({length:12},(_,i)=>({
+const manifest=JSON.parse(source('dist/assets/fortnite-infinite/manifest.json'));
+const baseline=manifest.choices.map(c=>({id:c.id,name:c.name,originalImage:c.image}));
+const oldBaseline=Array.from({length:12},(_,i)=>({
   id:String(i+1).padStart(2,'0'),name:'Destination '+(i+1),originalImage:'assets/'+String(i+1).padStart(2,'0')+'.webp'
 }));
 
-test('migration des 12 lieux et historique Fortnite existants',()=>{
+test('la roue officielle Fortnite Infinite a 14 lieux et remet à zéro les tirages One Piece périmés',()=>{
   store.clear();
   const lib=loadWheelLibrary(baseline,{selected:['01','03'],history:['03'],duration:'5'});
   assert.equal(lib.active,'fortnite');
@@ -29,10 +31,12 @@ test('migration des 12 lieux et historique Fortnite existants',()=>{
   assert.equal(lib.wheels[1].choices.length,13);
   assert.equal(lib.wheels[2].id,'warzone-zodiac');
   assert.equal(lib.wheels[2].choices.length,10);
-  assert.equal(lib.wheels[0].choices.length,12);
-  assert.deepEqual(lib.wheels[0].selected,['01','03']);
-  assert.deepEqual(lib.wheels[0].history,['03']);
+  assert.equal(lib.wheels[0].choices.length,14);
+  assert.equal(lib.wheels[0].name,'Fortnite · Infinité · Saison 1');
+  assert.deepEqual(lib.wheels[0].selected,baseline.map(c=>c.id));
+  assert.deepEqual(lib.wheels[0].history,[]);
   assert.equal(lib.wheels[0].duration,'5');
+  assert.equal(imageKey('fortnite','inf03'),'fortnite:inf03');
   assert.equal(imageKey('fortnite','03'),'03');
   assert.equal(imageKey('warzone','03'),'warzone:03');
 });
@@ -47,7 +51,7 @@ test('roues independantes, noms et images persistants localement',()=>{
   const loaded=loadWheelLibrary(baseline,{});
   assert.equal(loaded.active,'warzone');
   assert.equal(loaded.wheels.find(w=>w.id==='warzone').choices[0].name,'Défi Warzone');
-  assert.equal(loaded.wheels[0].choices.length,12);
+  assert.equal(loaded.wheels[0].choices.length,14);
   assert.equal(wheelToPois(loaded.wheels.find(w=>w.id==='warzone'))[0].image,'/icons/mj-source.webp');
 });
 test('remplacement en masse, sans doublons et maximum 60',()=>{
@@ -108,21 +112,27 @@ test('modales iframe visibles, texte du jeu sans style de pastille, tout sélect
 test('migration additive Hajin : preserve la bibliotheque et un modele efface volontairement',()=>{
   store.clear();
   const earlier={active:'fortnite',wheels:[{
-    id:'fortnite',name:'Roue Fortnite personnelle',choices:baseline,
+    id:'fortnite',name:'Roue Fortnite personnelle',choices:oldBaseline,
     selected:['02'],history:['02'],duration:'12'
   }]};
   localStorage.setItem('ma-jestik-wheel-library-v2',JSON.stringify(earlier));
   const migrated=loadWheelLibrary(baseline,{});
   assert.equal(migrated.active,'fortnite');
-  assert.equal(migrated.wheels[0].name,'Roue Fortnite personnelle');
-  assert.deepEqual(migrated.wheels[0].selected,['02']);
-  assert.deepEqual(migrated.wheels[0].history,['02']);
+  assert.equal(migrated.wheels[0].name,'Fortnite · Infinité · Saison 1');
+  assert.equal(migrated.wheels[0].choices.length,14);
+  const oldPersonal=migrated.wheels.find(w=>w.id==='wlegacyfortnite');
+  assert.ok(oldPersonal,'la roue historique personnalisée est sauvée comme copie');
+  assert.equal(oldPersonal.name,'Roue Fortnite personnelle');
+  assert.deepEqual(oldPersonal.selected,['02']);
+  assert.deepEqual(oldPersonal.history,['02']);
+  assert.equal(imageKey(oldPersonal.id,'02'),'02');
   assert.equal(migrated.wheels.find(w=>w.id==='warzone-hajin').choices.length,13);
   migrated.wheels=migrated.wheels.filter(w=>w.id!=='warzone-hajin');
   migrated.dismissedPresets=['warzone-hajin'];
   saveWheelLibrary(migrated);
   const afterDelete=loadWheelLibrary(baseline,{});
   assert.ok(!afterDelete.wheels.some(w=>w.id==='warzone-hajin'));
+  assert.ok(afterDelete.wheels.some(w=>w.id==='wlegacyfortnite'&&w.name==='Roue Fortnite personnelle'));
 });
 test('Hajin/Zodiac : modeles officiels et mini cartes locales adaptatives',()=>{
   const hajin=source('dist/warzone-hajin.mjs');
@@ -216,7 +226,7 @@ test('Les noms longs Hajin tiennent dans des lignes courtes et restent lisibles'
     assert.ok(lines.every(line=>line.length<=11),'libellé trop long : '+name);
   }
   assert.deepEqual(wrap('14th Political Prison'),['14th','Political','Prison']);
-  assert.match(app,/const compact=currentWheelId!=='fortnite'&&\(count>=10\|\|items\.some/);
+  assert.match(app,/const compact=count>=10\|\|items\.some/);
   assert.match(app,/rotation=mid\*180\/Math\.PI\+90/);
   assert.match(app,/rotate\(180 0/); // ne pas afficher les libellés à l'envers
   assert.match(app,/rotate\(\$\{-rotation\} 0 -21\)/); // photos non renversées
@@ -259,15 +269,15 @@ test('Rebirth et Verdansk en préparation : invisibles tant que leurs images ne 
 test('La migration danciens utilisateurs n ajoute aucun modèle avant la validation du lot',()=>{
   store.clear();
   const savedLibrary=loadWheelLibrary(baseline,{});
-  savedLibrary.wheels[0].selected=['02'];
-  savedLibrary.wheels[0].history=['02'];
+  savedLibrary.wheels[0].selected=['inf02'];
+  savedLibrary.wheels[0].history=['inf02'];
   savedLibrary.active='warzone-zodiac';
   assert.equal(saveWheelLibrary(savedLibrary),true);
   const noPack=loadWheelLibrary(baseline,{});
   assert.equal(noPack.wheels.length,3);
   assert.equal(noPack.active,'warzone-zodiac');
-  assert.deepEqual(noPack.wheels[0].selected,['02']);
-  assert.deepEqual(noPack.wheels[0].history,['02']);
+  assert.deepEqual(noPack.wheels[0].selected,['inf02']);
+  assert.deepEqual(noPack.wheels[0].history,['inf02']);
   const rebirthOnly=loadWheelLibrary(baseline,{},{rebirth:true});
   assert.equal(rebirthOnly.wheels.length,4);
   assert.equal(rebirthOnly.wheels.at(-1).id,'warzone-rebirth');
@@ -346,5 +356,5 @@ test('Verdansk : 21 libellés courts sans altérer les noms des résultats ou le
   assert.match(app,/isVerdanskWheel\?\(lines\[0\]\.length>9\?/);
   assert.match(app,/\$\('resultName'\)\.textContent=winner\.name/);
   assert.match(app,/name\.textContent=poi\.name/);
-  assert.match(app,/const compact=currentWheelId!=='fortnite'/);
+  assert.match(app,/const compact=count>=10/);
 });
