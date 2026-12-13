@@ -1,0 +1,179 @@
+{
+  "format": "ma-jestik-fortnite-infinite-assets",
+  "version": 1,
+  "season": "Fortnite Infinite · Saison 1",
+  "map": "Barrier Bay",
+  "source": "https://fortnite-api.com/v1/map?language=fr",
+  "sourceImage": "https://fortnite-api.com/images/map_fr.png",
+  "note": "14 lieux tirés des données de Fortnite-API, illustrations = recadrages de la carte Epic, sans génération IA.",
+  "choices": [
+    {
+      "id": "inf01",
+      "apiId": "Athena.Location.POI.Generic.10",
+      "name": "Vallée enneigée",
+      "english": "Signal Summit",
+      "location": {
+        "x": 1017.498329754395,
+        "y": -113174.22677380175,
+        "z": 1616.000055
+      },
+      "image": "assets/fortnite-infinite/poi-01.webp"
+    },
+    {
+      "id": "inf02",
+      "apiId": "Athena.Location.POI.Generic.14",
+      "name": "Spa somptueux",
+      "english": "Ripe Retreat",
+      "location": {
+        "x": -43704.013221148925,
+        "y": -95037.7057929668,
+        "z": 1616.000055
+      },
+      "image": "assets/fortnite-infinite/poi-02.webp"
+    },
+    {
+      "id": "inf03",
+      "apiId": "Athena.Location.POI.Generic.08",
+      "name": "La bonbonne à bleuvage",
+      "english": "Slurp Station",
+      "location": {
+        "x": 51034.91232828271,
+        "y": -76409.40628679565,
+        "z": 1616
+      },
+      "image": "assets/fortnite-infinite/poi-03.webp"
+    },
+    {
+      "id": "inf04",
+      "apiId": "Athena.Location.POI.Generic.05",
+      "name": "Escale du squale",
+      "english": "Biters Bay",
+      "location": {
+        "x": -85577.65988069843,
+        "y": -72992.8838017769,
+        "z": 1616.000054737502
+      },
+      "image": "assets/fortnite-infinite/poi-04.webp"
+    },
+    {
+      "id": "inf05",
+      "apiId": "Athena.Location.POI.Generic.09",
+      "name": "Rivage du bleuvage",
+      "english": "Weeping Waters",
+      "location": {
+        "x": 11583.36726182104,
+        "y": -69990.06618385059,
+        "z": 933.1154166727083
+      },
+      "image": "assets/fortnite-infinite/poi-05.webp"
+    },
+    {
+      "id": "inf06",
+      "apiId": "Athena.Location.POI.Generic.06",
+      "name": "Tanière bananière",
+      "english": "Peely's Point",
+      "location": {
+        "x": -35493.54605043359,
+        "y": -38447.082227292965,
+        "z": 1616.000055
+      },
+      "image": "assets/fortnite-infinite/poi-06.webp"
+    },
+    {
+      "id": "inf07",
+      "apiId": "Athena.Location.POI.Generic.11",
+      "name": "Récif radieux",
+      "english": "Ruins Reef",
+      "location": {
+        "x": -92231.09281862207,
+        "y": -34277.23780590625,
+        "z": 1616.000055
+      },
+      "image": "assets/fortnite-infinite/poi-07.webp"
+    },
+    {
+      "id": "inf08",
+      "apiId": "Athena.Location.POI.Generic.01",
+      "name": "Cité du mur",
+      "english": "Wallside Watch",
+      "location": {
+        "x": 76610.41814951075,
+        "y": -13642.399836142578,
+        "z": -1082.6165781021118
+      },
+      "image": "assets/fortnite-infinite/poi-08.webp"
+    },
+    {
+      "id": "inf09",
+      "apiId": "Athena.Location.POI.Generic.12",
+      "name": "Musée des réminiscences",
+      "english": "Rifted Relics",
+      "location": {
+        "x": 27730.597722569823,
+        "y": -11759.758394797362,
+        "z": 1616
+      },
+      "image": "assets/fortnite-infinite/poi-09.webp"
+    },
+    {
+      "id": "inf10",
+      "apiId": "Athena.Location.POI.Generic.07",
+      "name": "Ranch jalapeño",
+      "english": "Flaming Fields",
+      "location": {
+        "x": -97160.2854764707,
+        "y": 10339.103777251956,
+        "z": 1616.000055
+      },
+      "image": "assets/fortnite-infinite/poi-10.webp"
+    },
+    {
+      "id": "inf11",
+      "apiId": "Athena.Location.POI.Generic.13",
+      "name": "Ville victorieuse",
+      "english": "Hungry Heights",
+      "location": {
+        "x": -42477.9260735568,
+        "y": 23758.66782876058,
+        "z": -6200
+      },
+      "image": "assets/fortnite-infinite/poi-11.webp"
+    },
+    {
+      "id": "inf12",
+      "apiId": "Athena.Location.POI.Generic.03",
+      "name": "Burdies",
+      "english": "Burdies",
+      "location": {
+        "x": 62337.30085488867,
+        "y": 35506.78195718359,
+        "z": -4041.8349556421163
+      },
+      "image": "assets/fortnite-infinite/poi-12.webp"
+    },
+    {
+      "id": "inf13",
+      "apiId": "Athena.Location.POI.Generic.04",
+      "name": "Contrée esseulée",
+      "english": "Pitcher's Pit",
+      "location": {
+        "x": 20980.970318822263,
+        "y": 43212.4934439292,
+        "z": -6567.366699
+      },
+      "image": "assets/fortnite-infinite/poi-13.webp"
+    },
+    {
+      "id": "inf14",
+      "apiId": "Athena.Location.POI.Generic.02",
+      "name": "Chalet aux bleuets",
+      "english": "Bluebell Bluffs",
+      "location": {
+        "x": -42382.05809493313,
+        "y": 85169.13749033133,
+        "z": 1878
+      },
+      "image": "assets/fortnite-infinite/poi-14.webp"
+    }
+  ]
+}
