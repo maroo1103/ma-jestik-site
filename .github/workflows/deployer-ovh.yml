@@ -47,6 +47,7 @@ jobs:
           test -f dist/wheel-multijeux.css
           node --check dist/app.js
           node --check dist/wheel-library.mjs
+          node scripts/test-fortnite-infinite.mjs
           node --check dist/warzone-hajin.mjs
           node --check dist/warzone-zodiac.mjs
           node --check dist/warzone-rebirth.mjs
