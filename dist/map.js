@@ -1,4 +1,4 @@
-// Cartes de La Roue : Fortnite historique et Warzone (Hajin, Zodiac).
+// Cartes de La Roue : Fortnite Infinite et Warzone (Hajin, Zodiac, Rebirth, Verdansk).
 // Images statiques du site : aucune requête Worker ni D1.
 const $=id=>document.getElementById(id);
 const mapOpen=$('mapOpen');
@@ -7,9 +7,9 @@ const dialog=$('mapDialog');
 const close=$('mapClose');
 const panel=dialog.querySelector('.map-dialog-panel');
 const original={
-  src:'assets/carte-lieux.webp',title:"Carte de l'île · 12 lieux",
-  eyebrow:'FORTNITE × ONE PIECE',
-  alt:'Carte complète de Fortnite One Piece avec les douze lieux nommés en français'
+  src:'assets/fortnite-infinite/map-full.webp',title:"Barrier Bay · 14 lieux",
+  eyebrow:'FORTNITE INFINITE · SAISON 1',
+  alt:'Carte de Barrier Bay, Fortnite Infinite saison 1, avec les quatorze lieux nommés en français'
 };
 const maps={
   'warzone-hajin':{
