@@ -30,6 +30,7 @@ jobs:
           python -m pip install --disable-pip-version-check "Pillow>=10,<13"
           python scripts/deploy-warzone-assets.py
           python scripts/deploy-future-warzone-assets.py
+          python scripts/import-fortnite-infinite-photos.py
 
       - name: Verifier le site original
         shell: bash
