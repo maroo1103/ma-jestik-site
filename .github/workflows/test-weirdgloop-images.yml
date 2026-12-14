@@ -1,0 +1,48 @@
+name: Tester les images Fortnite WeirdGloop
+on:
+  push:
+    branches: [test-weirdgloop-images-20261214]
+    paths: ['.github/workflows/test-weirdgloop-images.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tester les chemins MediaWiki des images
+        run: |
+          python - <<'PY'
+          import hashlib, requests
+          names = [
+            '2560px-Biters_Bay_-_Location_-_Fortnite.webp',
+            'Bluebell_Bluffs_-_Location_-_Fortnite.webp',
+            'Burdies_-_Location_-_Fortnite.webp',
+            'Flaming_Fields_-_Location_-_Fortnite.webp',
+            'Hungry_Heights_-_Location_-_Fortnite.webp',
+            "Peely's_Point_-_Location_-_Fortnite.webp",
+            'Rifted_Relics_-_Location_-_Fortnite.webp',
+            'Ripe_Retreat_-_Location_-_Fortnite.png',
+            'Ruins_Reef_-_Location_-_Fortnite.webp',
+            'Signal_Summit_-_Location_-_Fortnite.png',
+            'Slurp_Station_-_Location_-_Fortnite.png',
+            'Wallside_Watch_-_Location_-_Fortnite.webp',
+            'Weeping_Waters_-_Location_-_Fortnite.webp',
+          ]
+          for name in names[:2]:
+            md5=hashlib.md5(name.encode()).hexdigest()
+            urls=[
+              f'https://fortnite.weirdgloop.org/images/{md5[0]}/{md5[:2]}/{name}',
+              f'https://fortnite.weirdgloop.org/w/Special:Redirect/file/{name}'
+            ]
+            ok=False
+            for url in urls:
+              try:
+                r=requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0 Ma_JesTik asset check'})
+                print(r.status_code, r.headers.get('content-type'), len(r.content), url)
+                if r.status_code==200 and r.headers.get('content-type','').startswith('image/'):
+                  ok=True; break
+              except Exception as e: print(type(e).__name__,str(e))
+            if not ok: raise SystemExit('Aucune URL source exploitable pour '+name)
+          PY
