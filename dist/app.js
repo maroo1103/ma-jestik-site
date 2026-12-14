@@ -1,6 +1,6 @@
 import { TAU, normalise, indexAtPointer, targetAngle, randomIndex } from './engine.mjs';
 import { readImages, saveImage, deleteImage, prepareImage } from './image-storage.mjs';
-import { MAX_CHOICES, MAX_WHEELS, FALLBACK_IMAGE, makeId, makeChoice, loadWheelLibrary, saveWheelLibrary, wheelToPois, imageKey, cleanNames, parseWheelImport, isOfficialWheel } from './wheel-library.mjs?v=20261213-fortnite-infinite1';
+import { MAX_CHOICES, MAX_WHEELS, FALLBACK_IMAGE, makeId, makeChoice, loadWheelLibrary, saveWheelLibrary, wheelToPois, imageKey, cleanNames, parseWheelImport, isOfficialWheel } from './wheel-library.mjs?v=20261214-fortnite-realphotos1';
 const WARZONE_PREFIX='assets/warzone/';
 let warzoneAssetsReady=false;
 const warzoneAssetGames={hajin:false,zodiac:false,rebirth:false,verdansk:false};
@@ -11,20 +11,20 @@ const warzoneGameId=wheelId=>String(wheelId).startsWith('warzone-')
 const warzoneModelHasAssets=id=>warzoneAssetGames[warzoneGameId(id)]===true;
 // Nouvelle roue officielle : Fortnite Infinite, Saison 1, Barrier Bay (14 lieux FR).
 let POIS = [
-  ["inf01", "Vallée enneigée", "assets/fortnite-infinite/poi-01.webp"],
-  ["inf02", "Spa somptueux", "assets/fortnite-infinite/poi-02.webp"],
-  ["inf03", "La bonbonne à bleuvage", "assets/fortnite-infinite/poi-03.webp"],
-  ["inf04", "Escale du squale", "assets/fortnite-infinite/poi-04.webp"],
-  ["inf05", "Rivage du bleuvage", "assets/fortnite-infinite/poi-05.webp"],
-  ["inf06", "Tanière bananière", "assets/fortnite-infinite/poi-06.webp"],
-  ["inf07", "Récif radieux", "assets/fortnite-infinite/poi-07.webp"],
-  ["inf08", "Cité du mur", "assets/fortnite-infinite/poi-08.webp"],
-  ["inf09", "Musée des réminiscences", "assets/fortnite-infinite/poi-09.webp"],
-  ["inf10", "Ranch jalapeño", "assets/fortnite-infinite/poi-10.webp"],
-  ["inf11", "Ville victorieuse", "assets/fortnite-infinite/poi-11.webp"],
-  ["inf12", "Burdies", "assets/fortnite-infinite/poi-12.webp"],
+  ["inf01", "Vallée enneigée", "assets/fortnite-infinite/photos/poi-01.webp"],
+  ["inf02", "Spa somptueux", "assets/fortnite-infinite/photos/poi-02.webp"],
+  ["inf03", "La bonbonne à bleuvage", "assets/fortnite-infinite/photos/poi-03.webp"],
+  ["inf04", "Escale du squale", "assets/fortnite-infinite/photos/poi-04.webp"],
+  ["inf05", "Rivage du bleuvage", "assets/fortnite-infinite/photos/poi-05.webp"],
+  ["inf06", "Tanière bananière", "assets/fortnite-infinite/photos/poi-06.webp"],
+  ["inf07", "Récif radieux", "assets/fortnite-infinite/photos/poi-07.webp"],
+  ["inf08", "Cité du mur", "assets/fortnite-infinite/photos/poi-08.webp"],
+  ["inf09", "Musée des réminiscences", "assets/fortnite-infinite/photos/poi-09.webp"],
+  ["inf10", "Ranch jalapeño", "assets/fortnite-infinite/photos/poi-10.webp"],
+  ["inf11", "Ville victorieuse", "assets/fortnite-infinite/photos/poi-11.webp"],
+  ["inf12", "Burdies", "assets/fortnite-infinite/photos/poi-12.webp"],
   ["inf13", "Contrée esseulée", "assets/fortnite-infinite/poi-13.webp"],
-  ["inf14", "Chalet aux bleuets", "assets/fortnite-infinite/poi-14.webp"]
+  ["inf14", "Chalet aux bleuets", "assets/fortnite-infinite/photos/poi-14.webp"]
 ].map(([id,name,originalImage])=>({id,name,lines:[name],image:originalImage,originalImage}));
 const FORTNITE_ORIGINAL = POIS.map(p => ({...p, lines:[...p.lines]}));
 const $ = id => document.getElementById(id);

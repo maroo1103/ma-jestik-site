@@ -21,7 +21,7 @@ const KEY = 'ma-jestik-wheel-library-v2';
 const imagePath = value => {
   const name=String(value||'');
   return (/^assets\/(?:0[1-9]|1[0-2])\.webp$/.test(name)
-      || /^assets\/fortnite-infinite\/poi-(?:0[1-9]|1[0-4])\.webp$/.test(name)
+      || /^assets\/fortnite-infinite\/(?:poi-(?:0[1-9]|1[0-4])|photos\/poi-(?:0[1-9]|1[0-4]))\.webp$/.test(name)
       || /^assets\/warzone\/(?:hajin|zodiac|rebirth|verdansk)\/poi-(?:0[1-9]|1[0-9]|2[01])\.webp$/.test(name))
     ?name:FALLBACK_IMAGE;
 };
