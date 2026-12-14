@@ -15,34 +15,25 @@ jobs:
         run: |
           python - <<'PY'
           import hashlib, requests
-          names = [
-            '2560px-Biters_Bay_-_Location_-_Fortnite.webp',
-            'Bluebell_Bluffs_-_Location_-_Fortnite.webp',
-            'Burdies_-_Location_-_Fortnite.webp',
-            'Flaming_Fields_-_Location_-_Fortnite.webp',
-            'Hungry_Heights_-_Location_-_Fortnite.webp',
-            "Peely's_Point_-_Location_-_Fortnite.webp",
-            'Rifted_Relics_-_Location_-_Fortnite.webp',
-            'Ripe_Retreat_-_Location_-_Fortnite.png',
-            'Ruins_Reef_-_Location_-_Fortnite.webp',
-            'Signal_Summit_-_Location_-_Fortnite.png',
-            'Slurp_Station_-_Location_-_Fortnite.png',
-            'Wallside_Watch_-_Location_-_Fortnite.webp',
-            'Weeping_Waters_-_Location_-_Fortnite.webp',
+          tests = [
+            ('Bluebell_Bluffs_-_Location_-_Fortnite.webp', [
+              'images/{a}/{b}/{f}', 'images/thumb/{a}/{b}/{f}/2560px-{f}'
+            ]),
+            ('Biters_Bay_-_Location_-_Fortnite.webp', [
+              'images/{a}/{b}/{f}', 'images/thumb/{a}/{b}/{f}/2560px-{f}'
+            ]),
           ]
-          for name in names[:2]:
-            md5=hashlib.md5(name.encode()).hexdigest()
-            urls=[
-              f'https://fortnite.weirdgloop.org/images/{md5[0]}/{md5[:2]}/{name}',
-              f'https://fortnite.weirdgloop.org/w/Special:Redirect/file/{name}'
-            ]
+          for filename, patterns in tests:
+            h=hashlib.md5(filename.encode()).hexdigest()
             ok=False
-            for url in urls:
+            for pattern in patterns:
+              path=pattern.format(a=h[0],b=h[:2],f=filename)
+              url='https://fortnite.weirdgloop.org/'+path
               try:
-                r=requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0 Ma_JesTik asset check'})
-                print(r.status_code, r.headers.get('content-type'), len(r.content), url)
+                r=requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0'})
+                print(r.status_code,r.headers.get('content-type'),len(r.content),url)
                 if r.status_code==200 and r.headers.get('content-type','').startswith('image/'):
-                  ok=True; break
+                  ok=True
               except Exception as e: print(type(e).__name__,str(e))
-            if not ok: raise SystemExit('Aucune URL source exploitable pour '+name)
+            if not ok: raise SystemExit('Aucune URL source exploitable pour '+filename)
           PY
