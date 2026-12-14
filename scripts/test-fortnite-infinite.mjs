@@ -23,6 +23,10 @@ for (const name of ['map-preview.webp','map-full.webp',...Array.from({length:14}
   assert.ok(existsSync('dist/assets/fortnite-infinite/'+name),'image manquante : '+name);
 }
 assert.ok(isOfficialWheel('fortnite'));
+const appSource=readFileSync('dist/app.js','utf8');
+assert.match(appSource,/function applyWheelImages\(\)\{\s*\/\/ Le modèle officiel doit toujours afficher ses visuels publiés\.\s*if\(isOfficialWheel\(currentWheelId\)\)return;/);
+assert.match(appSource,/if\(imageStoreReady&&!isOfficialWheel\(src\.id\)\)\{/);
+assert.match(appSource,/const blob=isOfficialWheel\(cfg\.id\)\?null:imageBlobs\.get\(imageKey\(cfg\.id,c\.id\)\);/);
 const old={active:'fortnite',wheels:[
   {id:'fortnite',name:'Fortnite · One Piece · Modèle',choices:[
     {id:'01',name:'Ancien lieu One Piece',originalImage:'assets/01.webp'}],
