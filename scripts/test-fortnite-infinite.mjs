@@ -6,6 +6,18 @@ import {loadWheelLibrary,isOfficialWheel,imageKey,MAX_WHEELS} from '../dist/whee
 const manifest=JSON.parse(readFileSync('dist/assets/fortnite-infinite/manifest.json','utf8'));
 assert.equal(manifest.map,'Barrier Bay');
 assert.equal(manifest.choices.length,14);
+const photoManifest=JSON.parse(readFileSync('dist/assets/fortnite-infinite/photos/mapping.json','utf8'));
+assert.equal(photoManifest.images.length,13);
+const photoIndexes=[1,2,3,4,5,6,7,8,9,10,11,12,14];
+for(const index of photoIndexes){
+  const filename='poi-'+String(index).padStart(2,'0')+'.webp';
+  assert.ok(existsSync('dist/assets/fortnite-infinite/photos/'+filename),'photo réelle manquante : '+filename);
+  assert.equal(manifest.choices[index-1].image,'assets/fortnite-infinite/photos/'+filename);
+}
+assert.deepEqual(photoManifest.missing.map(x=>({index:x.index,english:x.english,french:x.french})),[
+  {index:13,english:"Pitcher's Pit",french:'Contrée esseulée'}
+]);
+assert.equal(manifest.choices[12].image,'assets/fortnite-infinite/poi-13.webp');
 const base=manifest.choices.map(x=>({id:x.id,name:x.name,originalImage:x.image}));
 for (const name of ['map-preview.webp','map-full.webp',...Array.from({length:14},(_,i)=>'poi-'+String(i+1).padStart(2,'0')+'.webp')]) {
   assert.ok(existsSync('dist/assets/fortnite-infinite/'+name),'image manquante : '+name);
@@ -55,4 +67,4 @@ assert.deepEqual(oldPersonal.history,['02']);
 assert.equal(imageKey(oldPersonal.id,'02'),'02');
 assert.equal(personalMigrated.wheels.find(w=>w.id==='fortnite').choices.length,14);
 
-console.log('Fortnite Infinite : 14 noms, 16 visuels, modèle protégé, migration et copies préservées.');
+console.log('Fortnite Infinite : 14 lieux, 13 photos réelles + 1 visuel conservé, modèle protégé, migration et copies préservées.');
