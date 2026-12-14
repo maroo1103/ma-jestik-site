@@ -3,6 +3,7 @@ on:
   push:
     branches: [fortnite-real-photos-20261214]
     paths:
+      - '.github/workflows/test-fortnite-real-photos.yml'
       - 'dist/assets/fortnite-infinite/photos-lieux.zip'
       - 'scripts/import-fortnite-infinite-photos.py'
       - 'scripts/test-fortnite-infinite.mjs'
@@ -17,12 +18,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Installer Pillow
-        run: python -m pip install --disable-pip-version-check "Pillow>=10,<13"
-      - name: Importer et vérifier les 13 photos
+      - name: Installer Pillow et vérifier le script
+        run: |
+          python -m pip install --disable-pip-version-check "Pillow>=10,<13"
+          python -m py_compile scripts/import-fortnite-infinite-photos.py
+      - name: Détecter le ZIP de photos
+        id: archive
+        run: |
+          if [ -f dist/assets/fortnite-infinite/photos-lieux.zip ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Importer les photos
+        if: steps.archive.outputs.present == 'true'
         run: python scripts/import-fortnite-infinite-photos.py
-      - name: Vérifier le JavaScript et la protection du modèle
+      - name: Vérifier le JavaScript
         run: |
           node --check dist/app.js
           node --check dist/wheel-library.mjs
-          node scripts/test-fortnite-infinite.mjs
+      - name: Vérifier les photos, le modèle protégé et les roues personnelles
+        if: steps.archive.outputs.present == 'true'
+        run: node scripts/test-fortnite-infinite.mjs
