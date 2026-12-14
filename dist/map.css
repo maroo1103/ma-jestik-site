@@ -14,9 +14,10 @@
 .map-dialog-eyebrow{margin:0 0 7px;color:#efc978;font-size:10px;font-weight:800;letter-spacing:1.5px}
 .map-dialog-close{width:40px;height:40px;border:1px solid #46616c;border-radius:7px;background:#152e3b;color:#fff;cursor:pointer;font-size:30px;line-height:1}
 .map-dialog-close:hover,.map-dialog-close:focus-visible{border-color:#efc978}
-/* Agrandir la zone utile sans créer de nouveaux pixels : on affiche la même image source, simplement recadrée par CSS. */
-.map-dialog-frame{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;position:relative;border-radius:6px;background:#115d87}
-.map-dialog-image{display:block;position:absolute;max-width:none;max-height:none;width:161%;height:auto;left:-34.2%;top:-34.8%;object-fit:contain;transform:none;background:#115d87}
+/* Carte complète à l'ouverture, sans zoom ni découpe. L'ancienne règle
+   161% / offsets négatifs masquait une partie de Barrier Bay. */
+.map-dialog-frame{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;overflow:hidden;position:relative;border-radius:6px;background:#115d87}
+.map-dialog-image{display:block;position:static;inset:auto;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;transform:none;background:#115d87}
 .map-dialog-tip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 2px 0;color:#9cb5b9;font-size:10px;line-height:1.25}
 .map-dialog-tip a{color:#efc978;text-decoration:underline}
 body.stream .map-launch{display:none}
