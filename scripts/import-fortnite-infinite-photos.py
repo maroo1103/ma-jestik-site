@@ -76,7 +76,11 @@ def main() -> None:
             {key: item.get(key) for key in ("index", "english", "french", "file")}
             for item in mapping.get("images", [])
         ]
-        if rows != expected_rows or mapping.get("missing") != [MISSING]:
+        missing_rows = [
+            {key: item.get(key) for key in ("index", "english", "french", "file")}
+            for item in mapping.get("missing", [])
+        ]
+        if rows != expected_rows or missing_rows != [MISSING]:
             raise SystemExit("Correspondance anglais/français du ZIP invalide.")
 
         for index, english, french, filename in EXPECTED:
@@ -105,8 +109,6 @@ def main() -> None:
             with Image.open(io.BytesIO(data)) as opened:
                 opened.load()
                 image = ImageOps.exif_transpose(opened).convert("RGB")
-                if image.format == "WEBP" or image.size != (960, 540):
-                    pass
                 if image.size != (960, 540):
                     raise SystemExit(f"Dimensions incorrectes pour {filename} : {image.size}.")
                 if opened.format != "WEBP":
