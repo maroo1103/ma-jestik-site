@@ -1,13 +1,14 @@
 name: Vérifier les photos Fortnite (sans déploiement)
 on:
   push:
-    branches: [fortnite-real-photos-20261214]
+    branches: [fortnite-real-photos-20261214, fix-official-fortnite-image-cache-20261214]
     paths:
       - '.github/workflows/test-fortnite-real-photos.yml'
       - 'dist/assets/fortnite-infinite/photos-lieux.zip'
       - 'scripts/import-fortnite-infinite-photos.py'
       - 'scripts/test-fortnite-infinite.mjs'
       - 'dist/app.js'
+      - 'dist/roue.html'
       - 'dist/wheel-library.mjs'
       - 'dist/assets/fortnite-infinite/manifest.json'
 permissions:
