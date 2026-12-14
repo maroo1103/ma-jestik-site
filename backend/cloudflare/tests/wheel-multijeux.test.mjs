@@ -363,10 +363,10 @@ test('Carte Fortnite Infinite : 14 lieux et carte entière dans la fenêtre',()=
   const css=source('dist/map.css'), html=source('dist/roue.html');
   assert.equal(manifest.choices.length,14);
   assert.equal(new Set(manifest.choices.map(p=>p.name)).size,14);
-  assert.match(css,/\\.map-dialog-image\\{[^}]*width:100%;height:100%;object-fit:contain/);
-  assert.doesNotMatch(css,/width:161%|left:-34\\.2%|top:-34\\.8%/);
-  assert.match(html,/map\\.css\\?v=20261214-full-map1/);
-  assert.match(html,/fortnite-infinite\\/map-full\\.webp/);
+  assert.match(css,/\.map-dialog-image\{[^}]*width:100%;height:100%;object-fit:contain/);
+  assert.doesNotMatch(css,/width:161%|left:-34\.2%|top:-34\.8%/);
+  assert.match(html,/map\.css\?v=20261214-full-map1/);
+  assert.match(html,/fortnite-infinite\/map-full\.webp/);
   // Les cartes Warzone conservent leur mise en page distincte.
-  assert.match(source('dist/wheel-multijeux.css'),/\\.map-dialog\\[data-warzone="true"\\] \\.map-dialog-image/);
+  assert.match(source('dist/wheel-multijeux.css'),/\.map-dialog\[data-warzone="true"\] \.map-dialog-image/);
 });
