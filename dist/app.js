@@ -395,6 +395,8 @@ function updateWarzoneNotice(){
     :'Modèle officiel protégé : utilise « Dupliquer » pour personnaliser les lieux et images.');
 }
 function applyWheelImages(){
+  // Le modèle officiel doit toujours afficher ses visuels publiés.
+  if(isOfficialWheel(currentWheelId))return;
   for(const poi of POIS){
     const blob=imageBlobs.get(imageKey(currentWheelId,poi.id));
     if(blob instanceof Blob)updatePoiImage(poi,blob);
@@ -594,7 +596,7 @@ $('wheelClone')?.addEventListener('click',async()=>{
   const src=library.wheels.find(w=>w.id===currentWheelId),id=makeId('w');
   const choices=src.choices.map(c=>({...c,id:makeId('c')}));
   const copy={id,name:src.name+' · Copie',choices,selected:choices.map(c=>c.id),history:[],duration:src.duration};
-  if(imageStoreReady){
+  if(imageStoreReady&&!isOfficialWheel(src.id)){
     for(let i=0;i<choices.length;i++){
       const blob=imageBlobs.get(imageKey(src.id,src.choices[i].id));
       if(!blob)continue;
@@ -651,7 +653,7 @@ $('wheelExport')?.addEventListener('click',async()=>{
   try{
     const choices=[];
     for(const c of cfg.choices){
-      const blob=imageBlobs.get(imageKey(cfg.id,c.id));
+      const blob=isOfficialWheel(cfg.id)?null:imageBlobs.get(imageKey(cfg.id,c.id));
       choices.push({name:c.name,originalImage:c.originalImage,...(blob?{image:await imageData(blob)}:{})});
     }
     const blob=new Blob([JSON.stringify({format:'ma-jestik-wheel',version:2,name:cfg.name,duration:cfg.duration,
