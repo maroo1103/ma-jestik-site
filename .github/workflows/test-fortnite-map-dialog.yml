@@ -1,0 +1,17 @@
+name: Vérifier affichage carte Fortnite (sans déploiement)
+on:
+  push:
+    branches: [fix-fortnite-map-dialog-20261214]
+    paths: ['.github/workflows/test-fortnite-map-dialog.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check dist/app.js
+          node --check dist/wheel-library.mjs
+          node --test backend/cloudflare/tests/wheel-multijeux.test.mjs
