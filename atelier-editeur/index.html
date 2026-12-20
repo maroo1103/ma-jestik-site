@@ -23,10 +23,10 @@
       <button data-add="text" type="button"><b>T</b> Texte</button>
       <button data-add="card" type="button"><b>▱</b> Bloc</button>
       <button data-add="button" type="button"><b>↗</b> Bouton</button>
-      <p class="hint">Sélectionne un élément sur la page pour modifier ses propriétés.</p>
+      <p class="hint">Sélectionne un élément sur la page pour modifier ses propriétés.</p><section class="layers"><p class="eyebrow">CALQUES</p><div id="layers-list"></div><div class="layer-actions"><button id="duplicate" type="button">Dupliquer</button><button id="group" type="button">Grouper</button><button id="ungroup" type="button">Dégrouper</button><button id="front" type="button">Tout devant</button><button id="back" type="button">Tout derrière</button></div><label class="upload-label" for="image-upload">＋ Ajouter une image</label><input id="image-upload" type="file" accept="image/*" hidden></section>
     </aside>
     <section class="stage-wrap">
-      <div class="stage-heading"><span>PAGE / ACCUEIL — BROUILLON</span><span class="stage-tools"><button id="grid-toggle" class="quiet" type="button" aria-pressed="false">Grille : désactivée</button><label class="snap-label"><input id="snap-toggle" type="checkbox" checked> Aimantation</label><span id="save-state">Enregistré localement</span></span></div>
+      <div class="stage-heading"><span>PAGE / ACCUEIL — BROUILLON</span><span class="stage-tools"><button type="button" data-viewport="desktop">PC</button><button type="button" data-viewport="tablet">Tablette</button><button type="button" data-viewport="mobile">Mobile</button><button id="grid-toggle" class="quiet" type="button" aria-pressed="false">Grille : désactivée</button><label class="snap-label"><input id="snap-toggle" type="checkbox" checked> Aimantation</label><span id="save-state">Enregistré localement</span></span></div>
       <div id="place-hint" class="place-hint" hidden></div>
       <div class="stage" id="stage" aria-label="Aperçu de la page modifiable">
         <div class="demo-page">
@@ -52,7 +52,7 @@
         <label for="page-bg">Fond général de la page</label><input id="page-bg" type="color" value="#0b1722">
         <label for="element-text">Contenu</label>
         <textarea id="element-text" rows="4"></textarea>
-        <label for="element-color">Couleur du texte</label>
+        <label for="element-font">Police</label><select id="element-font"><option value="Inter,system-ui,sans-serif">Inter / système</option><option value="Arial,sans-serif">Arial</option><option value="Georgia,serif">Georgia</option><option value="monospace">Monospace</option></select><div class="inline-controls"><label><input id="font-bold" type="checkbox"> Gras</label><label><input id="font-italic" type="checkbox"> Italique</label><label><input id="font-underline" type="checkbox"> Souligné</label></div><label for="line-height">Hauteur de ligne</label><input id="line-height" type="range" min="0.8" max="2.5" step="0.1" value="1.4"><label for="letter-spacing">Espacement des lettres</label><input id="letter-spacing" type="range" min="-2" max="12" value="0"><label for="opacity">Opacité</label><input id="opacity" type="range" min="0" max="100" value="100"><label for="border-width">Épaisseur bordure</label><input id="border-width" type="range" min="0" max="12" value="1"><label for="border-color">Couleur bordure</label><input id="border-color" type="color" value="#315064"><label for="shadow">Ombre</label><select id="shadow"><option value="none">Aucune</option><option value="0 8px 24px #0008">Extérieure</option><option value="inset 0 2px 12px #0008">Intérieure</option></select><label for="element-color">Couleur du texte</label>
         <input id="element-color" type="color" value="#f5f3ed">
         <label for="element-bg">Couleur de fond</label>
         <input id="element-bg" type="color" value="#142b3b">
