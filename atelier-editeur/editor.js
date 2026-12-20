@@ -1,5 +1,5 @@
 (() => {
-const stage=$('#stage'),empty=$('#empty'),properties=$('#properties'),$=s=>document.querySelector(s),undo=$('#undo'),redo=$('#redo');
+const $=s=>document.querySelector(s),stage=$('#stage'),empty=$('#empty'),properties=$('#properties'),undo=$('#undo'),redo=$('#redo');
 let selected=null,history=[],future=[],restoring=false,addType=null,gesture=null;
 const page=()=>stage.querySelector('.demo-page');
 const save=()=>{if(restoring)return;const h=stage.innerHTML;if(history.at(-1)!==h)history.push(h);if(history.length>60)history.shift();future=[];undo.disabled=history.length<2;redo.disabled=!future.length;try{localStorage.setItem('majestik-editor-draft',h)}catch{}$('#save-state').textContent='Brouillon enregistré localement'};
