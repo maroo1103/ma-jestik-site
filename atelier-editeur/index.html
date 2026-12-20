@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Atelier visuel — Ma_JesTik</title>
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Atelier Ma_JesTik">M<span>J</span><small>ATELIER VISUEL</small></a>
+    <div class="document-name"><span class="dot"></span> Prototype · page de démonstration</div>
+    <div class="actions">
+      <button id="undo" class="quiet" type="button" disabled>↶ Annuler</button>
+      <button id="redo" class="quiet" type="button" disabled>↷ Rétablir</button>
+      <button id="preview" class="primary" type="button">Aperçu</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="tools">
+      <p class="eyebrow">ÉLÉMENTS</p>
+      <button data-add="text" type="button"><b>T</b> Texte</button>
+      <button data-add="card" type="button"><b>▱</b> Bloc</button>
+      <button data-add="button" type="button"><b>↗</b> Bouton</button>
+      <p class="hint">Sélectionne un élément sur la page pour modifier ses propriétés.</p>
+    </aside>
+    <section class="stage-wrap">
+      <div class="stage-heading"><span>PAGE / ACCUEIL — BROUILLON</span><span id="save-state">Enregistré localement</span></div>
+      <div class="stage" id="stage" aria-label="Aperçu de la page modifiable">
+        <div class="demo-page">
+          <div class="demo-nav"><strong>MA_<em>JESTIK</em></strong><span>ACCUEIL　 LE QG　 COMMUNAUTÉ</span></div>
+          <section class="hero">
+            <div class="eyebrow">TON UNIVERS GAMING</div>
+            <h1 data-editable="true">BIENVENUE<br><em>DANS LE QG.</em></h1>
+            <p data-editable="true">La roue, les défis et toute la communauté Ma_JesTik réunis au même endroit.</p>
+            <button class="demo-button" data-editable="true" type="button">DÉCOUVRIR LE QG</button>
+          </section>
+          <section class="demo-cards">
+            <article class="demo-card" data-editable="true"><span>01 / HASARD</span><h2>LA ROUE</h2><p>Laisse le hasard décider.</p></article>
+            <article class="demo-card" data-editable="true"><span>02 / COMMUNAUTÉ</span><h2>LE TRIBUNAL</h2><p>Donne ton avis et participe.</p></article>
+            <article class="demo-card" data-editable="true"><span>03 / DÉFIS</span><h2>MISSIONS</h2><p>Relève les défis du QG.</p></article>
+          </section>
+        </div>
+      </div>
+    </section>
+    <aside class="inspector">
+      <p class="eyebrow">PROPRIÉTÉS</p>
+      <div id="empty" class="empty">Aucun élément sélectionné.<br><small>Clique sur un texte ou un bloc dans l'aperçu.</small></div>
+      <div id="properties" hidden>
+        <label for="element-text">Contenu</label>
+        <textarea id="element-text" rows="4"></textarea>
+        <label for="element-color">Couleur du texte</label>
+        <input id="element-color" type="color" value="#f5f3ed">
+        <label for="element-bg">Couleur de fond</label>
+        <input id="element-bg" type="color" value="#142b3b">
+        <label for="element-width">Largeur</label>
+        <input id="element-width" type="range" min="30" max="100" value="100">
+        <button id="delete" class="danger" type="button">Supprimer l'élément ajouté</button>
+      </div>
+      <div class="inspector-foot">Les modifications restent dans ce navigateur. Aucun changement n'est publié sur le site.</div>
+    </aside>
+  </main>
+  <script src="./editor.js"></script>
+</body>
+</html>
