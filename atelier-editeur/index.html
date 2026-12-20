@@ -30,7 +30,7 @@
       <div id="place-hint" class="place-hint" hidden></div>
       <div class="stage" id="stage" aria-label="Aperçu de la page modifiable">
         <div class="demo-page">
-          <div class="demo-nav"><strong>MA_<em>JESTIK</em></strong><span>ACCUEIL　 LE QG　 COMMUNAUTÉ</span></div>
+          <div class="demo-nav"><strong data-editable="true">MA_<em>JESTIK</em></strong><nav><a href="#" data-editable="true">ACCUEIL</a><a href="#" data-editable="true">LE QG</a><a href="#" data-editable="true">COMMUNAUTÉ</a></nav></div>
           <section class="hero">
             <div class="eyebrow">TON UNIVERS GAMING</div>
             <h1 data-editable="true">BIENVENUE<br><em>DANS LE QG.</em></h1>
@@ -38,9 +38,9 @@
             <button class="demo-button" data-editable="true" type="button">DÉCOUVRIR LE QG</button>
           </section>
           <section class="demo-cards">
-            <article class="demo-card" data-editable="true"><span>01 / HASARD</span><h2>LA ROUE</h2><p>Laisse le hasard décider.</p></article>
-            <article class="demo-card" data-editable="true"><span>02 / COMMUNAUTÉ</span><h2>LE TRIBUNAL</h2><p>Donne ton avis et participe.</p></article>
-            <article class="demo-card" data-editable="true"><span>03 / DÉFIS</span><h2>MISSIONS</h2><p>Relève les défis du QG.</p></article>
+            <article class="demo-card" data-editable="true"><span data-editable="true">01 / HASARD</span><h2 data-editable="true">LA ROUE</h2><p data-editable="true">Laisse le hasard décider.</p></article>
+            <article class="demo-card" data-editable="true"><span data-editable="true">02 / COMMUNAUTÉ</span><h2 data-editable="true">LE TRIBUNAL</h2><p data-editable="true">Donne ton avis et participe.</p></article>
+            <article class="demo-card" data-editable="true"><span data-editable="true">03 / DÉFIS</span><h2 data-editable="true">MISSIONS</h2><p data-editable="true">Relève les défis du QG.</p></article>
           </section>
         </div>
       </div>
@@ -49,6 +49,7 @@
       <p class="eyebrow">PROPRIÉTÉS</p>
       <div id="empty" class="empty">Aucun élément sélectionné.<br><small>Clique sur un texte ou un bloc dans l'aperçu.</small></div>
       <div id="properties" hidden>
+        <label for="page-bg">Fond général de la page</label><input id="page-bg" type="color" value="#0b1722">
         <label for="element-text">Contenu</label>
         <textarea id="element-text" rows="4"></textarea>
         <label for="element-color">Couleur du texte</label>
@@ -58,6 +59,7 @@
         <label for="element-width">Largeur (%)</label>
         <input id="element-width" type="range" min="10" max="100" value="100">
         <label for="element-size">Taille du texte (px)</label><input id="element-size" type="range" min="10" max="100" value="16">
+        <label for="element-height">Hauteur du cadre (px)</label><input id="element-height" type="range" min="20" max="600" value="150">
         <label for="element-radius">Arrondi (px)</label><input id="element-radius" type="range" min="0" max="50" value="0">
         <label for="element-padding">Espacement intérieur (px)</label><input id="element-padding" type="range" min="0" max="80" value="0">
         <label for="element-align">Alignement</label><select id="element-align"><option value="left">Gauche</option><option value="center">Centré</option><option value="right">Droite</option></select>
