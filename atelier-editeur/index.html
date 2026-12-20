@@ -27,6 +27,7 @@
     </aside>
     <section class="stage-wrap">
       <div class="stage-heading"><span>PAGE / ACCUEIL — BROUILLON</span><span id="save-state">Enregistré localement</span></div>
+      <div id="place-hint" class="place-hint" hidden></div>
       <div class="stage" id="stage" aria-label="Aperçu de la page modifiable">
         <div class="demo-page">
           <div class="demo-nav"><strong>MA_<em>JESTIK</em></strong><span>ACCUEIL　 LE QG　 COMMUNAUTÉ</span></div>
@@ -54,8 +55,12 @@
         <input id="element-color" type="color" value="#f5f3ed">
         <label for="element-bg">Couleur de fond</label>
         <input id="element-bg" type="color" value="#142b3b">
-        <label for="element-width">Largeur</label>
-        <input id="element-width" type="range" min="30" max="100" value="100">
+        <label for="element-width">Largeur (%)</label>
+        <input id="element-width" type="range" min="10" max="100" value="100">
+        <label for="element-size">Taille du texte (px)</label><input id="element-size" type="range" min="10" max="100" value="16">
+        <label for="element-radius">Arrondi (px)</label><input id="element-radius" type="range" min="0" max="50" value="0">
+        <label for="element-padding">Espacement intérieur (px)</label><input id="element-padding" type="range" min="0" max="80" value="0">
+        <label for="element-align">Alignement</label><select id="element-align"><option value="left">Gauche</option><option value="center">Centré</option><option value="right">Droite</option></select>
         <button id="delete" class="danger" type="button">Supprimer l'élément ajouté</button>
       </div>
       <div class="inspector-foot">Les modifications restent dans ce navigateur. Aucun changement n'est publié sur le site.</div>
